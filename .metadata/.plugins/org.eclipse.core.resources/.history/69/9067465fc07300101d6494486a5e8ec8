@@ -1,0 +1,14 @@
+package JavaPrograms;
+
+public class SecondNumber {
+	 public static void main(String[] args) {
+	        int[] arr = {5, 10, 20, 25};  // Example array
+	        if (arr.length >= 2) {
+	            System.out.println("Second number is: " + arr[1]);
+	        } else {
+	            System.out.println("Array doesn't have a second element.");
+	        }
+	    }
+	
+
+}

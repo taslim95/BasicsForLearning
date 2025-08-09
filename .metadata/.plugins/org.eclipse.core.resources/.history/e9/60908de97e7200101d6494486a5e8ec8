@@ -1,0 +1,41 @@
+package seleniumPrograms;
+
+import java.time.Duration;
+import java.util.List;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+public class AmazonAutoSuggesstions {
+	public static void main(String[] args) {
+        WebDriver driver = new ChromeDriver();
+        driver.manage().window().maximize();
+        driver.get("https://www.amazon.in");
+        driver.manage().deleteAllCookies();
+        // Step 1: Locate and enter text in the search box
+        WebElement searchBox = driver.findElement(By.id("twotabsearchtextbox"));
+        searchBox.sendKeys("iphone");
+        // Step 2: Wait for suggestions to appear
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//div[@class='s-suggestion-container']")));
+        // Step 3: Capture all auto-suggestions
+        List<WebElement> suggestions = driver.findElements(By.xpath("//div[@class='s-suggestion-container']//div[@class='s-suggestion']"));
+        // Step 4: Print all suggestions and click on "iphone 14" if found
+        for (WebElement suggestion : suggestions) {
+            String text = suggestion.getText();
+            System.out.println("Suggestion: " + text);
+            if (text.equalsIgnoreCase("iphone 14")) {
+                suggestion.click();
+                break;
+            }
+        }
+        // Optional: Add delay or validation here
+        System.out.println("Script Executed Successfull");
+        driver.quit();
+    }
+
+}

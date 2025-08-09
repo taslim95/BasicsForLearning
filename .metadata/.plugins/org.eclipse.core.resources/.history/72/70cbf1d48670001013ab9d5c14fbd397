@@ -1,0 +1,53 @@
+package seleniumPrograms;
+
+public class HandleAmazonDropDown {
+	import org.openqa.selenium.By;
+	import org.openqa.selenium.WebDriver;
+	import org.openqa.selenium.WebElement;
+	import org.openqa.selenium.chrome.ChromeDriver;
+	import org.openqa.selenium.support.ui.Select;
+	import io.github.bonigarcia.wdm.WebDriverManager;
+
+	public class HandleDropdown {
+	    public static void main(String[] args) throws InterruptedException {
+	        // Setup ChromeDriver using WebDriverManager
+	        WebDriverManager.chromedriver().setup();
+	        WebDriver driver = new ChromeDriver();
+
+	        // Maximize window
+	        driver.manage().window().maximize();
+
+	        // Open Amazon India
+	        driver.get("https://www.amazon.in");
+
+	        // Locate the dropdown element by its ID
+	        WebElement dropdown = driver.findElement(By.id("searchDropdownBox"));
+
+	        // Create Select object
+	        Select select = new Select(dropdown);
+
+	        // 1. Select by visible text
+	        select.selectByVisibleText("Books");
+	        Thread.sleep(2000);
+
+	        // 2. Select by value attribute
+	        select.selectByValue("search-alias=electronics");
+	        Thread.sleep(2000);
+
+	        // 3. Select by index
+	        select.selectByIndex(5); // Just an example index
+	        Thread.sleep(2000);
+
+	        // Print all options in the dropdown
+	        System.out.println("All dropdown options:");
+	        for (WebElement option : select.getOptions()) {
+	            System.out.println(option.getText());
+	        }
+
+	        // Close browser
+	        driver.quit();
+	    }
+	}
+
+
+}

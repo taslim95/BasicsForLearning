@@ -1,0 +1,22 @@
+package JavaPrograms;
+
+public class SecondNumber {
+	 public static void main(String[] args) {
+	        int[] arr = {10,30, 50, 20, 90, 30};
+	        
+	        int max = arr[0];
+	        int secondMax = arr[0];
+	        
+	        for (int num : arr) {
+	            if (num > max) {
+	                secondMax = max;
+	                max = num;
+	            } else if (num > secondMax && num != max) {
+	                secondMax = num;
+	            }
+	        }
+
+	        System.out.println("Second highest number: " + secondMax);
+	    }
+
+}

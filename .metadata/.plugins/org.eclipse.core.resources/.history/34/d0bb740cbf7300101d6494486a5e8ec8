@@ -1,0 +1,11 @@
+package JavaPrograms;
+
+public class SecondHighest {
+
+	public static void main(String[] args) {
+        int[] arr = {5, 8, 2, 10, 6};
+
+        java.util.Arrays.sort(arr); // Sort the array
+        System.out.println("Second highest number: " + arr[arr.length - 2]);
+    }
+}

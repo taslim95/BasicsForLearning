@@ -1,0 +1,18 @@
+package JavaPrograms;
+
+public class USingRecursionReverseString {
+	 public static void main(String[] args) {
+	        String str = "TALAT";
+	        reverse(str, str.length() - 1);  // Start from last character
+	    }
+
+	    // Function to print characters in reverse order
+	    public static void reverse(String str, int index) {
+	        if (index < 0) {
+	            return; // base condition
+	        }
+	        System.out.print(str.charAt(index));
+	        reverse(str, index - 1); // recursive call with previous index
+	    }
+
+}

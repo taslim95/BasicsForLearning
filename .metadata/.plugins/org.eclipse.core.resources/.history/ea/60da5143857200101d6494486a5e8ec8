@@ -1,0 +1,10 @@
+package JavaPrograms;
+
+public class LeftShiftExample {
+	public static void main(String[] args) {
+        long num = 5682905495630L;      // Original number
+        long result = num << 1;         // Left shift by 1 (multiply by 2)
+        System.out.println("Original Number: " + num);
+        System.out.println("After Left Shift (num << 1): " + result);
+    }
+}
